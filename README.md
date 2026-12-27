@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="Bangladesh Education Dashboard: 36,160 institutes in 64 districts">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="Bangladesh Education Dashboard"></picture>
 </p>
 
 <p align="center">
@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-1f2937?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/Streamlit-1f2937?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Plotly-1f2937?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
-  <img src="https://img.shields.io/badge/pandas-1f2937?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
-  <img src="https://img.shields.io/badge/License-MIT-1f2937?style=flat-square" alt="License MIT">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-1f2937?style=flat-square&labelColor=1f2937&logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/Streamlit-1f2937?style=flat-square&labelColor=1f2937&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Plotly-1f2937?style=flat-square&labelColor=1f2937&logo=plotly&logoColor=white" alt="Plotly">
+  <img src="https://img.shields.io/badge/pandas-1f2937?style=flat-square&labelColor=1f2937&logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/License-MIT-1f2937?style=flat-square&labelColor=1f2937" alt="License MIT">
 </p>
 
 ![Dashboard home with filters, headline figures and the district view](assets/screenshots/home_landing.png)
