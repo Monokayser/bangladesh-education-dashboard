@@ -1,316 +1,140 @@
-# 📊 Data Visualization Web Application
+<p align="center">
+  <img src=".github/assets/banner.svg" width="100%" alt="Bangladesh Education Dashboard: 36,160 institutes in 64 districts">
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+<p align="center">
+  An interactive Streamlit dashboard for exploring schools, colleges, madrasas and universities across Bangladesh.
+</p>
 
-A professional, interactive Streamlit dashboard for exploring Bangladesh educational institute data. Version 2.0 adds an optional API-powered AI Data Assistant that can explain filtered results, chart patterns, district rankings, limitations, and dataset summaries using secure environment-variable configuration.
+<p align="center">
+  <a href="https://bd-edu-institutes-explorer-6565.netlify.app"><b>Open the live preview</b></a> ·
+  <a href="docs/demo/web_app_demo_1080p.mp4">Demo video</a> ·
+  <a href="report/Project_Report.pdf">Report (PDF)</a> ·
+  <a href="docs/user_guide.md">User guide</a>
+</p>
 
-> Built for academic submission at **Daffodil International University**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-1f2937?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/Streamlit-1f2937?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Plotly-1f2937?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
+  <img src="https://img.shields.io/badge/pandas-1f2937?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/License-MIT-1f2937?style=flat-square" alt="License MIT">
+</p>
 
-## 🌐 Live Demo
+![Dashboard home with filters, headline figures and the district view](assets/screenshots/home_landing.png)
 
-Public preview link:
+## What the data shows
 
-[https://bd-edu-institutes-explorer-6565.netlify.app](https://bd-edu-institutes-explorer-6565.netlify.app)
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/chart-types-dark.svg"><img src=".github/assets/chart-types-light.svg" width="49%" alt="Institutes by type: schools 19,575, madrasas 9,287, colleges 3,321, technical 2,084, school and college 1,424, four other types 469"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/chart-districts-dark.svg"><img src=".github/assets/chart-districts-light.svg" width="49%" alt="Institutes in the six largest districts: Dhaka 1,380, Chattogram 1,362, Mymensingh 1,236, Cumilla 1,211, Dinajpur 1,173, Rajshahi 1,090"></picture>
+</p>
 
-The public preview includes the cleaned District Overview chart, a visible AI Assistant panel, and a more minimal readable UI. The static preview can provide local summarized answers without storing secrets; API-backed AI answers require a user-provided OpenRouter key for the current browser session or the full Streamlit deployment with secrets.
+The data has no latitude or longitude, so the dashboard groups institutes by district and does not claim exact locations.
 
-Version 2.0 Streamlit deployment note:
+## Features
 
-The full AI-enhanced Streamlit app requires a Python host such as Streamlit Community Cloud or Render. To enable the AI assistant in production, add `OPENROUTER_API_KEY` as a deployment secret. See [Version 2 AI Setup](deployment/version_2_ai_setup.md).
+- **Filter** by district, upazila, type, level, management, MPO status, study type, area and geography.
+- **Search** by name, EIIN, address, post office, district or upazila.
+- **Compare** types, levels, management groups, and public with private institutes.
+- **Look closer** at a single institute, or download the filtered records as CSV or Excel.
+- **Ask the AI assistant** (optional) to explain the filtered data, its patterns and its limits. It receives a summary, never the full dataset.
 
-## 🎬 Demo Video
+<p align="center">
+  <img src="assets/screenshots/chart_section.png" width="49%" alt="District chart">
+  <img src="assets/screenshots/data_table.png" width="49%" alt="Filtered data table">
+</p>
 
-The full HD demo video records the live public application at 1920 x 1080 resolution. It demonstrates the homepage, KPI cards, sidebar filters, search, interactive charts, AI Assistant panel, data table, institute details, reset behavior, and responsive mobile layout.
+## How it works
 
-[Watch the demo video](docs/demo/web_app_demo_1080p.mp4)
-
-## 🚀 Version 2.0 — AI-Enhanced Dashboard
-
-The Version 2.0 update adds an AI assistant that can:
-
-- Explain the currently filtered dataset.
-- Summarize visible chart patterns.
-- Identify top districts, institute types, management groups, and MPO distribution.
-- Suggest useful analytical questions.
-- State limitations when the data does not support a conclusion.
-- Work safely with summarized dashboard context instead of the full workbook.
-
-The app remains fully functional when no AI API key is configured.
-
-## 🖼️ Project Preview
-
-### Dashboard Home
-
-![Dashboard Home](assets/screenshots/home_landing.png)
-
-### Interactive District Visualization
-
-![District Visualization](assets/screenshots/chart_section.png)
-
-### Filtered Data Table
-
-![Filtered Data Table](assets/screenshots/data_table.png)
-
-## ✨ Key Features
-
-- Modern dark dashboard UI inspired by the provided reference theme
-- Excel workbook loading with cached Streamlit data pipeline
-- Sheet/category selector for all dataset sheets
-- Sidebar filters for district, upazila/thana, institute type, level, management, MPO, study type, area, and geography
-- Search by institute name, EIIN, address, post, district, or upazila/thana
-- KPI summary cards
-- District-level institute concentration visualization
-- Institute type, institute level, management, MPO, study type, area, and geography charts
-- Public/Government vs Private comparison
-- Searchable filtered data table
-- CSV and Excel download
-- Institute detail view
-- Dataset summary and methodology section
-- Professional DOCX and PDF academic report
-- Deployment guides for Streamlit Community Cloud and Render
-- Optional AI Data Assistant using secure OpenRouter API configuration
-
-## 🧾 Dataset
-
-The dataset is stored at:
-
-```text
-data/raw/edu_institutes.xlsx
+```mermaid
+flowchart LR
+    X[("Excel workbook<br>10 sheets")] --> C["Clean and normalize"]
+    C --> F["Filters and search"]
+    F --> P["Plotly charts"]
+    F --> T["Table and downloads"]
+    F --> S["Short summary"] --> A["AI assistant<br>optional"]
 ```
 
-The workbook contains the following sheets:
+More diagrams: [data processing](assets/diagrams/data_processing_workflow.svg), [user interaction](assets/diagrams/user_interaction_flowchart.svg), [application architecture](assets/diagrams/app_architecture.svg) and [AI flow](assets/diagrams/ai_interaction_flow.svg).
 
-| Sheet | Purpose |
-|---|---|
-| `All` | Main dataset used by default |
-| `Schools` | School institute records |
-| `Colleges` | College institute records |
-| `Schools_Colleges` | Combined school-college records |
-| `Madrasas` | Madrasa institute records |
-| `Public Universities` | Public university records |
-| `Private Universities` | Private university records |
-| `Technical` | Technical institute records |
-| `Professionals` | Professional institute records |
-| `Teachers Training` | Teacher training institute records |
-
-Important columns include `DISTRICT`, `UPAZILA/THANA`, `INSTITUTE TYPE`, `INSTITUTE LEVEL`, `EIIN`, `INSTITUTE NAME`, `ADDRESS`, `POST`, `MOBAILE`, `MANAGEMENT`, `MPO`, `STUDY TYPE`, `AREA`, and `GEOGRPY`.
-
-The app safely normalizes spelling issues:
-
-| Original Column | Display Column |
-|---|---|
-| `MOBAILE` | `MOBILE` |
-| `GEOGRPY` | `GEOGRAPHY` |
-
-> Note: The source dataset does not contain latitude and longitude. The dashboard therefore uses district-level aggregation and does not claim exact institution point locations.
-
-## 🛠️ Technology Stack
-
-| Category | Tools |
-|---|---|
-| Programming Language | Python |
-| Web Framework | Streamlit |
-| Data Processing | Pandas, NumPy |
-| Excel Handling | OpenPyXL, XlsxWriter |
-| Visualization | Plotly |
-| AI API | OpenRouter-compatible Chat Completions |
-| Documentation | Markdown, python-docx, ReportLab |
-| Deployment Targets | Streamlit Community Cloud, Render |
-
-## 🗂️ Project Structure
-
-```text
-Data-Visualization/
-├── app.py
-├── requirements.txt
-├── README.md
-├── LICENSE
-├── .gitignore
-├── .env.example
-├── data/
-│   ├── raw/
-│   │   └── edu_institutes.xlsx
-│   └── processed/
-│       ├── dataset_summary.json
-│       └── edu_institutes_cleaned.csv
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── visualizations.py
-│   ├── map_utils.py
-│   └── utils.py
-├── assets/
-│   ├── screenshots/
-│   ├── figures/
-│   └── diagrams/
-├── report/
-│   ├── Project_Report.docx
-│   ├── Project_Report.pdf
-│   └── report_assets/
-├── deployment/
-│   ├── streamlit_cloud_deployment.md
-│   ├── render_deployment.md
-│   └── hosting_notes.md
-└── docs/
-    └── user_guide.md
-```
-
-## ⚙️ Installation
-
-Clone the repository:
+## Quick start
 
 ```bash
-git clone https://github.com/monowarkayser/Data-Visualization.git
-cd Data-Visualization
-```
-
-Create and activate a virtual environment:
-
-```bash
+git clone https://github.com/Monokayser/bangladesh-education-dashboard.git
+cd bangladesh-education-dashboard
 python -m venv .venv
 ```
 
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
+Activate the environment with `.venv\Scripts\activate` on Windows, or `source .venv/bin/activate` on macOS and Linux. Then:
 
 ```bash
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## 🤖 AI API Configuration
+The dashboard opens at http://localhost:8501.
 
-The AI assistant uses environment variables. Never commit real API keys.
+### Turn on the AI assistant
 
-1. Copy `.env.example` to `.env`.
-2. Add your private key:
+Copy `.env.example` to `.env` and add an [OpenRouter](https://openrouter.ai) key. Without one, everything else still works.
 
 ```text
 OPENROUTER_API_KEY=your_private_key_here
 OPENROUTER_MODEL=openrouter/free
 ```
 
-3. Run the app normally:
+Never commit the key. See the [AI setup guide](deployment/version_2_ai_setup.md).
 
-```bash
-streamlit run app.py
-```
+## Dataset
 
-If the key is missing or invalid, the dashboard still works and the AI tab shows a setup message.
+The workbook is [`data/raw/edu_institutes.xlsx`](data/raw/edu_institutes.xlsx). A [cleaned CSV](data/processed/edu_institutes_cleaned.csv) is included.
 
-## ▶️ Run Locally
+| Sheet | Records |
+|---|---:|
+| `All` (used by default) | 36,160 |
+| `Schools` | 19,575 |
+| `Madrasas` | 9,287 |
+| `Colleges` | 3,321 |
+| `Technical` | 2,084 |
+| `Schools_Colleges` | 1,424 |
+| `Professionals` | 175 |
+| `Teachers Training` | 148 |
+| `Private Universities` | 100 |
+| `Public Universities` | 46 |
 
-```bash
-streamlit run app.py
-```
+The app corrects two misspelled column names when it loads the file: `MOBAILE` becomes `MOBILE`, and `GEOGRPY` becomes `GEOGRAPHY`.
 
-Then open:
-
-```text
-http://localhost:8501
-```
-
-## 📘 Usage Instructions
-
-1. Open the app in a browser.
-2. Choose the dataset sheet/category from the sidebar.
-3. Apply one or more filters.
-4. Use search to find an institute by EIIN, name, address, post, district, or upazila/thana.
-5. Explore KPI cards, charts, district aggregation, and filtered records.
-6. Download filtered results as CSV or Excel.
-7. Open the methodology section for dataset and preprocessing notes.
-
-## 🔁 Project Workflow
-
-![System Workflow](assets/diagrams/system_workflow.svg)
-
-Additional diagrams:
-
-- [Data Processing Workflow](assets/diagrams/data_processing_workflow.svg)
-- [User Interaction Flowchart](assets/diagrams/user_interaction_flowchart.svg)
-- [Application Architecture](assets/diagrams/app_architecture.svg)
-
-## 📚 Documentation
-
-| Document | Link |
-|---|---|
-| Project Report PDF | [report/Project_Report.pdf](report/Project_Report.pdf) |
-| Project Report DOCX | [report/Project_Report.docx](report/Project_Report.docx) |
-| User Guide | [docs/user_guide.md](docs/user_guide.md) |
-| Live App Test Evidence | [docs/testing/live_app_check_latest.json](docs/testing/live_app_check_latest.json) |
-| Version 2 AI Setup | [deployment/version_2_ai_setup.md](deployment/version_2_ai_setup.md) |
-| Streamlit Cloud Deployment | [deployment/streamlit_cloud_deployment.md](deployment/streamlit_cloud_deployment.md) |
-| Render Deployment | [deployment/render_deployment.md](deployment/render_deployment.md) |
-| Hosting Notes | [deployment/hosting_notes.md](deployment/hosting_notes.md) |
-
-## 🚀 Deployment
-
-### Streamlit Community Cloud
-
-1. Push this repository to GitHub.
-2. Open Streamlit Community Cloud.
-3. Select this repository.
-4. Set the main file path to:
+## Project structure
 
 ```text
-app.py
+app.py         Streamlit entry point
+src/           Loading, cleaning, charts and AI assistant
+data/          Source workbook and cleaned data
+assets/        Styles, screenshots and diagrams
+report/        Academic report (DOCX and PDF)
+docs/          User guide, demo video and test evidence
+deployment/    Hosting and AI setup guides
+scripts/       Build helpers
+tests/         Python tests and a live app check
 ```
 
-5. Deploy.
+## Deploy
 
-### Render
-
-Build command:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start command:
-
-```bash
-streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
-```
-
-## 🔒 Security Notes
-
-- No password, token, API key, or private credential is stored in this repository.
-- `.env` is ignored by Git.
-- `.env.example` is included only as a safe template.
-- Deployment secrets should be added through hosting provider secret managers.
-- The AI assistant sends summarized dashboard context only, not the full dataset.
-
-## 🔮 Future Improvements
-
-- Add official Bangladesh district GeoJSON for a true district choropleth
-- Add EIIN and mobile format validation
-- Add chart image export
-- Add user-uploaded dataset support
-- Add authenticated private deployment mode
-- Add automated tests for preprocessing and filtering
-- Add provider selection for multiple AI APIs
-
-## 👤 Author
-
-| Field | Information |
+| Host | Setup |
 |---|---|
-| Name | S. M. Monowar Kayser |
-| University | Daffodil International University |
+| **Streamlit Community Cloud** | Choose this repository and set the main file to `app.py`. [Guide](deployment/streamlit_cloud_deployment.md) |
+| **Render** | Build with `pip install -r requirements.txt`, start with `streamlit run app.py --server.port=$PORT --server.address=0.0.0.0`. [Guide](deployment/render_deployment.md) |
 
-## 📄 License
+The public link above is a static preview. The full AI version needs a Python host: see the [hosting notes](deployment/hosting_notes.md).
 
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
+## Next steps
+
+- District boundaries for a true map
+- Checks for EIIN and mobile number formats
+- Chart image export
+- Support for uploaded datasets
+
+## Author and license
+
+Created by **S. M. Monowar Kayser** ([@Monokayser](https://github.com/Monokayser)), Daffodil International University. Released under the [MIT License](LICENSE).
